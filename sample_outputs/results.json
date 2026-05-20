@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "total_inputs": 8,
+    "approaches_tested": [
+      "function_calling",
+      "json_mode"
+    ],
+    "model": "gpt-5.4-mini"
+  },
+  "results": {
+    "function_calling": {
+      "summary": {
+        "total": 8,
+        "success": 8,
+        "failed": 0,
+        "success_rate": "100.0%"
+      },
+      "cases": [
+        {
+          "id": 1,
+          "description": "Indian currency with informal phrasing",
+          "notes": "Tests rupee symbol extraction and informal text handling",
+          "input": "Nike Air Max 90 – great for running, just ₹4,500 only!",
+          "output": {
+            "name": "Nike Air Max 90",
+            "price": 4500.0,
+            "category": "Footwear"
+          },
+          "success": true,
+          "elapsed_seconds": 1.719
+        },
+        {
+          "id": 2,
+          "description": "Pipe-delimited with USD price and explicit category",
+          "notes": "Tests clean structured-ish text and dollar amount",
+          "input": "Sony WH-1000XM5 | Wireless Headphones | Electronics | $349.99",
+          "output": {
+            "name": "Sony WH-1000XM5 Wireless Headphones",
+            "price": 349.99,
+            "category": "Electronics"
+          },
+          "success": true,
+          "elapsed_seconds": 0.985
+        },
+        {
+          "id": 3,
+          "description": "Approximate price in words with rupees",
+          "notes": "Tests 'approx' qualifier and category inference",
+          "input": "Handmade brown leather wallet, costs approx 850 rupees, accessories",
+          "output": {
+            "name": "Handmade Brown Leather Wallet",
+            "price": 850.0,
+            "category": "Accessories"
+          },
+          "success": true,
+          "elapsed_seconds": 0.908
+        },
+        {
+          "id": 4,
+          "description": "No price given — should return null",
+          "notes": "Tests null price handling when explicitly absent",
+          "input": "Organic green tea powder — no price listed, health & wellness",
+          "output": {
+            "name": "Organic Green Tea Powder",
+            "price": null,
+            "category": "Health & Wellness"
+          },
+          "success": true,
+          "elapsed_seconds": 0.602
+        },
+        {
+          "id": 5,
+          "description": "Indian lakh format price with specs",
+          "notes": "Tests lakh-formatted number and filtering irrelevant specs",
+          "input": "ASUS ROG Strix laptop, gaming, 16GB RAM, priced at 1,20,000 INR",
+          "output": {
+            "name": "ASUS ROG Strix Laptop",
+            "price": 120000.0,
+            "category": "Gaming Laptops"
+          },
+          "success": true,
+          "elapsed_seconds": 0.813
+        },
+        {
+          "id": 6,
+          "description": "Euro price with mixed language cues",
+          "notes": "Tests euro currency and niche category",
+          "input": "Vintage ceramic coffee mug, handcrafted in Portugal, €24.50, kitchenware",
+          "output": {
+            "name": "Vintage Ceramic Coffee Mug",
+            "price": 24.5,
+            "category": "Kitchenware"
+          },
+          "success": true,
+          "elapsed_seconds": 0.85
+        },
+        {
+          "id": 7,
+          "description": "Completely vague input with no price or clear category",
+          "notes": "Tests graceful degradation on ambiguous input",
+          "input": "Some item, really nice, you should buy it",
+          "output": {
+            "name": "Some item",
+            "price": null,
+            "category": "General Merchandise"
+          },
+          "success": true,
+          "elapsed_seconds": 0.675
+        },
+        {
+          "id": 8,
+          "description": "GBP price and compound product name",
+          "notes": "Tests GBP and compound product name extraction",
+          "input": "Apple MacBook Air M3 13-inch — £1,099 — laptops & computers",
+          "output": {
+            "name": "Apple MacBook Air M3 13-inch",
+            "price": 1099.0,
+            "category": "Laptops & Computers"
+          },
+          "success": true,
+          "elapsed_seconds": 1.02
+        }
+      ]
+    },
+    "json_mode": {
+      "summary": {
+        "total": 8,
+        "success": 8,
+        "failed": 0,
+        "success_rate": "100.0%"
+      },
+      "cases": [
+        {
+          "id": 1,
+          "description": "Indian currency with informal phrasing",
+          "notes": "Tests rupee symbol extraction and informal text handling",
+          "input": "Nike Air Max 90 – great for running, just ₹4,500 only!",
+          "output": {
+            "name": "Nike Air Max 90",
+            "price": 4500.0,
+            "category": "running shoes"
+          },
+          "success": true,
+          "elapsed_seconds": 0.969
+        },
+        {
+          "id": 2,
+          "description": "Pipe-delimited with USD price and explicit category",
+          "notes": "Tests clean structured-ish text and dollar amount",
+          "input": "Sony WH-1000XM5 | Wireless Headphones | Electronics | $349.99",
+          "output": {
+            "name": "Sony WH-1000XM5",
+            "price": 349.99,
+            "category": "Electronics"
+          },
+          "success": true,
+          "elapsed_seconds": 2.022
+        },
+        {
+          "id": 3,
+          "description": "Approximate price in words with rupees",
+          "notes": "Tests 'approx' qualifier and category inference",
+          "input": "Handmade brown leather wallet, costs approx 850 rupees, accessories",
+          "output": {
+            "name": "Handmade brown leather wallet",
+            "price": 850.0,
+            "category": "accessories"
+          },
+          "success": true,
+          "elapsed_seconds": 0.6
+        },
+        {
+          "id": 4,
+          "description": "No price given — should return null",
+          "notes": "Tests null price handling when explicitly absent",
+          "input": "Organic green tea powder — no price listed, health & wellness",
+          "output": {
+            "name": "Organic green tea powder",
+            "price": null,
+            "category": "health & wellness"
+          },
+          "success": true,
+          "elapsed_seconds": 0.66
+        },
+        {
+          "id": 5,
+          "description": "Indian lakh format price with specs",
+          "notes": "Tests lakh-formatted number and filtering irrelevant specs",
+          "input": "ASUS ROG Strix laptop, gaming, 16GB RAM, priced at 1,20,000 INR",
+          "output": {
+            "name": "ASUS ROG Strix laptop",
+            "price": 120000.0,
+            "category": "gaming"
+          },
+          "success": true,
+          "elapsed_seconds": 0.763
+        },
+        {
+          "id": 6,
+          "description": "Euro price with mixed language cues",
+          "notes": "Tests euro currency and niche category",
+          "input": "Vintage ceramic coffee mug, handcrafted in Portugal, €24.50, kitchenware",
+          "output": {
+            "name": "Vintage ceramic coffee mug",
+            "price": 24.5,
+            "category": "kitchenware"
+          },
+          "success": true,
+          "elapsed_seconds": 0.738
+        },
+        {
+          "id": 7,
+          "description": "Completely vague input with no price or clear category",
+          "notes": "Tests graceful degradation on ambiguous input",
+          "input": "Some item, really nice, you should buy it",
+          "output": {
+            "name": "Some item",
+            "price": null,
+            "category": "unspecified"
+          },
+          "success": true,
+          "elapsed_seconds": 0.738
+        },
+        {
+          "id": 8,
+          "description": "GBP price and compound product name",
+          "notes": "Tests GBP and compound product name extraction",
+          "input": "Apple MacBook Air M3 13-inch — £1,099 — laptops & computers",
+          "output": {
+            "name": "Apple MacBook Air M3 13-inch",
+            "price": 1099.0,
+            "category": "laptops & computers"
+          },
+          "success": true,
+          "elapsed_seconds": 0.915
+        }
+      ]
+    }
+  }
+}
